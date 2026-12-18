@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" role="img" aria-label="Own Your Desk icon">
+  <!-- Icon — glyph only, transparent background (use on light surfaces) -->
+  <path d="M4 8h16a2.6 2.6 0 0 1 0 5.2H4A2.6 2.6 0 0 1 4 8Z" fill="#3A5BD9"/>
+  <path d="M4 16h21a2.6 2.6 0 0 1 0 5.2H4A2.6 2.6 0 0 1 4 16Z" fill="#0A1B33"/>
+  <path d="M4 24h12a2.6 2.6 0 0 1 0 5.2H4A2.6 2.6 0 0 1 4 24Z" fill="#0A1B33" opacity=".55"/>
+  <path d="M25.5 2.5l5 5a2.2 2.2 0 0 1-1.56 3.76h-5.6a2.2 2.2 0 0 1-2.2-2.2V4.06a2.2 2.2 0 0 1 3.76-1.56Z" fill="#3A5BD9"/>
+</svg>
