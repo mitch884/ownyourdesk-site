@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Client Intake — Own Your Desk</title>
+<meta name="description" content="Own Your Desk client intake: tell us about your store and support inbox so we can set up your helpdesk.">
+<meta property="og:title" content="Client Intake — Own Your Desk">
+<meta property="og:type" content="website">
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#0A1B33; --charcoal:#12233D; --slate:#5B6478; --soft:#F5F7FA;
+    --line:#E3E8F0; --accent:#3A5BD9; --accent-bright:#4C6FFF; --white:#FFFFFF;
+    --green:#1F9D6B;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--navy);background:var(--white);line-height:1.6;-webkit-font-smoothing:antialiased;}
+  .wrap{max-width:760px;margin:0 auto;padding:0 24px;}
+  header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.88);backdrop-filter:blur(12px);border-bottom:1px solid var(--line);}
+  .nav{display:flex;align-items:center;justify-content:space-between;height:68px;}
+  .nav img{height:34px;width:auto;}
+  .nav-links{display:flex;gap:26px;align-items:center;font-size:.93rem;font-weight:500;}
+  .nav-links a{color:var(--slate);text-decoration:none;transition:color .15s;}
+  .nav-links a:hover{color:var(--navy);}
+  .btn{display:inline-block;background:var(--accent);color:#fff;text-decoration:none;font-weight:600;padding:13px 26px;border-radius:10px;font-size:1rem;border:none;cursor:pointer;transition:background .15s,transform .15s,box-shadow .15s;box-shadow:0 1px 2px rgba(10,27,51,.12);}
+  .btn:hover{background:var(--accent-bright);transform:translateY(-1px);box-shadow:0 6px 18px rgba(58,91,217,.28);}
+  .btn.sm{padding:9px 18px;font-size:.9rem;border-radius:8px;}
+  .hero{padding:64px 0 8px;}
+  .eyebrow{display:inline-block;font-size:.78rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin-bottom:14px;}
+  h1{font-size:clamp(2rem,4vw,2.8rem);letter-spacing:-.03em;line-height:1.1;font-weight:800;}
+  .lede{color:var(--slate);font-size:1.1rem;max-width:620px;margin:16px 0 0;}
+  form{padding:40px 0 24px;}
+  .card{background:var(--soft);border:1px solid var(--line);border-radius:14px;padding:28px;margin-bottom:22px;}
+  .card h2{font-size:1.05rem;letter-spacing:-.01em;margin-bottom:18px;}
+  .q{margin-bottom:18px;}
+  .q label{display:block;font-weight:600;font-size:.93rem;margin-bottom:6px;}
+  .q .hint{font-weight:400;color:var(--slate);font-size:.85rem;}
+  .req{color:var(--accent);}
+  input[type=text],input[type=email],input[type=url],textarea,select{width:100%;padding:11px 13px;border:1.5px solid var(--line);border-radius:9px;font:inherit;font-size:.95rem;color:var(--navy);background:var(--white);transition:border-color .15s,box-shadow .15s;}
+  input:focus,textarea:focus,select:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px rgba(58,91,217,.12);}
+  textarea{min-height:96px;resize:vertical;}
+  .choices{display:flex;flex-direction:column;gap:8px;margin-top:4px;}
+  .choices label{display:flex;align-items:center;gap:10px;font-weight:500;font-size:.93rem;background:var(--white);border:1.5px solid var(--line);border-radius:9px;padding:10px 14px;cursor:pointer;transition:border-color .15s;}
+  .choices label:hover{border-color:var(--accent);}
+  .choices input{accent-color:var(--accent);width:16px;height:16px;}
+  .submit-row{display:flex;align-items:center;gap:16px;flex-wrap:wrap;padding:8px 0 64px;}
+  .submit-row .note{color:var(--slate);font-size:.86rem;}
+  .done{display:none;background:#E7F5EE;border:1px solid #BFE3D2;color:#145A3F;border-radius:14px;padding:28px;margin:32px 0 64px;}
+  .done h2{color:#145A3F;margin-bottom:8px;}
+  footer{border-top:1px solid var(--line);padding:36px 0 48px;color:var(--slate);font-size:.88rem;}
+  footer img{height:30px;width:auto;margin-bottom:12px;}
+  footer a{color:var(--accent);}
+  @media(max-width:640px){.nav-links a:not(.btn){display:none;}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a href="/index.html" aria-label="Own Your Desk home"><img src="/assets/logo-primary.svg" alt="Own Your Desk" width="220" height="47"></a>
+    <nav class="nav-links" aria-label="Main">
+      <a href="/index.html#plans">Pricing</a>
+      <a href="/index.html#faq">FAQ</a>
+      <a class="btn sm" href="mailto:desk@ownyourdesk.online">Email us</a>
+    </nav>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="hero">
+    <span class="eyebrow">Client intake</span>
+    <h1>Tell us about your store.</h1>
+    <p class="lede">Ten minutes here saves a week of back-and-forth. The more you share, the faster your helpdesk goes live.</p>
+  </div>
+
+  <form id="intake" novalidate>
+    <div class="card">
+      <h2>1 · Your store</h2>
+      <div class="q">
+        <label for="store-url">Store URL <span class="req">*</span></label>
+        <input type="url" id="store-url" name="store_url" placeholder="https://yourstore.com" required>
+      </div>
+      <div class="q">
+        <label>Platform <span class="req">*</span></label>
+        <div class="choices">
+          <label><input type="radio" name="platform" value="Shopify" required> Shopify</label>
+          <label><input type="radio" name="platform" value="WooCommerce"> WooCommerce</label>
+          <label><input type="radio" name="platform" value="BigCommerce"> BigCommerce</label>
+          <label><input type="radio" name="platform" value="Etsy"> Etsy</label>
+          <label><input type="radio" name="platform" value="Other"> Other</label>
+        </div>
+      </div>
+      <div class="q">
+        <label for="policies">Link to your policies page (returns / exchanges / shipping)</label>
+        <input type="url" id="policies" name="policies_url" placeholder="https://yourstore.com/policies">
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>2 · Your support inbox today</h2>
+      <div class="q">
+        <label for="support-emails">Support email address(es) <span class="req">*</span></label>
+        <input type="text" id="support-emails" name="support_emails" placeholder="support@yourstore.com" required>
+      </div>
+      <div class="q">
+        <label>Where are support emails read today? <span class="req">*</span></label>
+        <div class="choices">
+          <label><input type="radio" name="inbox_today" value="Shared Gmail" required> Shared Gmail</label>
+          <label><input type="radio" name="inbox_today" value="Personal inbox"> Personal inbox</label>
+          <label><input type="radio" name="inbox_today" value="Helpdesk tool"> Helpdesk tool</label>
+          <label><input type="radio" name="inbox_today" value="Nowhere consistent"> Nowhere consistent</label>
+        </div>
+      </div>
+      <div class="q">
+        <label>Weekly ticket volume</label>
+        <div class="choices">
+          <label><input type="radio" name="volume" value="<10"> Under 10</label>
+          <label><input type="radio" name="volume" value="10-50"> 10–50</label>
+          <label><input type="radio" name="volume" value="50-150"> 50–150</label>
+          <label><input type="radio" name="volume" value="150+"> 150+</label>
+          <label><input type="radio" name="volume" value="Not sure"> Not sure</label>
+        </div>
+      </div>
+      <div class="q">
+        <label for="tools">Tools you already pay for (Gorgias, Zendesk, Re:amaze…)</label>
+        <input type="text" id="tools" name="tools" placeholder="None yet is fine">
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>3 · How we should sound &amp; decide</h2>
+      <div class="q">
+        <label for="top-questions">Top 10 customer questions <span class="hint">(paste recent emails if easier)</span></label>
+        <textarea id="top-questions" name="top_questions" placeholder="1. Where is my order?&#10;2. …"></textarea>
+      </div>
+      <div class="q">
+        <label for="tone">How should we sound when replying to your customers? <span class="hint">(paste an email you'd love)</span></label>
+        <textarea id="tone" name="tone" placeholder="Warm, short, no jargon…"></textarea>
+      </div>
+      <div class="q">
+        <label for="escalation">Who approves refunds above a threshold? Name + email <span class="req">*</span></label>
+        <input type="text" id="escalation" name="escalation_contact" placeholder="Jamie — jamie@yourstore.com" required>
+      </div>
+      <div class="q">
+        <label>Coverage hours you want</label>
+        <div class="choices">
+          <label><input type="radio" name="hours" value="Business hours ET"> Business hours ET</label>
+          <label><input type="radio" name="hours" value="Extended"> Extended</label>
+          <label><input type="radio" name="hours" value="24-7"> 24/7</label>
+        </div>
+      </div>
+      <div class="q">
+        <label for="billing">Billing contact email <span class="req">*</span></label>
+        <input type="email" id="billing" name="billing_email" required>
+      </div>
+    </div>
+
+    <div class="submit-row">
+      <button type="submit" class="btn">Submit intake</button>
+      <span class="note">Opens your email app with everything filled in — just hit send. Prefer plain email? Write to <a href="mailto:desk@ownyourdesk.online">desk@ownyourdesk.online</a>.</span>
+    </div>
+  </form>
+
+  <div class="done" id="done">
+    <h2>✓ Your email draft is ready</h2>
+    <p>Hit <strong>send</strong> in your email app and we'll get back within 1 business day with kickoff next steps.</p>
+    <p style="margin-top:12px"><a class="btn sm" href="/index.html">Back to ownyourdesk.online</a></p>
+  </div>
+</div>
+
+<script>
+(function(){
+  var f = document.getElementById('intake');
+  f.addEventListener('submit', function(e){
+    e.preventDefault();
+    if(!f.reportValidity()) return;
+    var d = new FormData(f), lines = [];
+    d.forEach(function(v,k){ if(v) lines.push(k.replace(/_/g,' ')+': '+v); });
+    var subject = 'Client intake — ' + (d.get('store_url')||'new client');
+    var body = 'Own Your Desk client intake\n\n' + lines.join('\n') +
+      '\n\n— Sent from the intake form at ownyourdesk.online/intake.html';
+    var url = 'mailto:desk@ownyourdesk.online?subject=' + encodeURIComponent(subject) +
+      '&body=' + encodeURIComponent(body);
+    window.location.href = url;
+    document.getElementById('done').style.display = 'block';
+    document.getElementById('done').scrollIntoView({behavior:'smooth'});
+  });
+})();
+</script>
+
+<footer>
+  <div class="wrap">
+    <img src="/assets/logo-primary.svg" alt="Own Your Desk" loading="lazy">
+    <strong>Own Your Desk</strong> · Questions? Email <a href="mailto:desk@ownyourdesk.online">desk@ownyourdesk.online</a><br>
+    <a href="/privacy.html">Privacy Policy</a> · <a href="/terms.html">Terms of Service</a> · P2 Construction LLC, La Mesa, CA<br>
+    We answer within 1 business day. Payments processed securely by Square.
+  </div>
+</footer>
+
+</body>
+</html>
