@@ -28,7 +28,7 @@ channels and want one place to manage them, with an option to have the desk run 
 4. Go live, typically within 1 business day.
 
 Existing tickets and history are imported automatically and verified field-by-field.
-Data safety: encrypted off-site backups (daily on Managed Support), security hardening,
+Data safety: automated backups (nightly, with tested restore procedures), security hardening,
 weekly patch schedule, and a demonstrated live restore drill before go-live on the hosted plan.
 
 ## Pages
