@@ -1,0 +1,38 @@
+# Own Your Desk
+
+Own Your Desk is a done-for-you customer-support helpdesk service for small online stores,
+run by Homestir TC LLC, La Mesa, CA. Contact: desk@ownyourdesk.online.
+
+## What the service is
+We set up and run a support helpdesk for your store: one inbox for email, Facebook
+Messenger, Instagram DMs, live chat, WhatsApp, Telegram, SMS and X/Twitter (TikTok via
+forwarding to email). Routine questions are answered by an AI assistant within rules you
+set; reply templates are only activated after your approval. Your desk goes live within
+1 business day of checkout, after a 10-minute intake form.
+
+## Who it is for
+Small online stores and growing teams that answer customer messages across several
+channels and want one place to manage them, with an option to have the desk run for them.
+
+## Pricing
+- Support Desk Setup — Small: $599 one-time setup
+- Support Desk Setup — Growth: $1,499 one-time setup
+- Own Your Desk — Setup: $899 one-time setup
+- Own Your Desk — Managed Support: $149 per month subscription, any team size, $0 per-seat
+  fees, cancel anytime. Data export is complete and free.
+
+## How it works
+1. Checkout and a 10-minute intake form.
+2. We build your desk the same business day.
+3. You approve the reply templates.
+4. Go live, typically within 1 business day.
+
+Existing tickets and history are imported automatically and verified field-by-field.
+Data safety: automated backups (nightly, with tested restore procedures), security hardening,
+weekly patch schedule, and a demonstrated live restore drill before go-live on the hosted plan.
+
+## Pages
+- Home: https://ownyourdesk.online/
+- Client intake: https://ownyourdesk.online/intake.html
+- Privacy Policy: https://ownyourdesk.online/privacy.html
+- Terms of Service: https://ownyourdesk.online/terms.html
