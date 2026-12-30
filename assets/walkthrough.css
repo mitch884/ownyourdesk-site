@@ -1,0 +1,485 @@
+/* Own Your Desk — cinematic VIP tour. Everything is scoped under .ot */
+.ot{--navy:#0A1B33;--char:#12233D;--slate:#5B6478;--soft:#F5F7FA;--line:#E3E8F0;--acc:#3A5BD9;--accb:#4C6FFF;--green:#1F9D6B;--amber:#C77E14;
+  --out:cubic-bezier(.16,1,.3,1);--io:cubic-bezier(.65,0,.2,1);
+  position:fixed;inset:0;z-index:2147483000;display:flex;flex-direction:column;overflow:hidden;background:#061225;color:#fff;
+  font:400 15px/1.5 Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;text-align:left;letter-spacing:0;
+  opacity:0;transition:opacity .5s;outline:none;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent}
+.ot[hidden]{display:none}
+.ot.is-open{opacity:1}
+.ot *,.ot *::before,.ot *::after{box-sizing:border-box}
+.ot :where(button,a,div,span,b,i,em,small,ul,li,svg){margin:0;padding:0;font-style:normal}
+.ot button,.ot a{font:inherit;color:inherit;text-decoration:none;background:none;border:0;cursor:pointer;letter-spacing:inherit;text-align:inherit}
+.ot svg{display:block;max-width:none}
+.ot ul{list-style:none}
+.ot button:focus-visible,.ot a:focus-visible{outline:2px solid var(--accb);outline-offset:3px;box-shadow:0 0 0 2px #fff}
+.ot .ot-ic{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.ot .ot-glyph{width:26px;height:26px;flex:none}
+.ot .ot-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+
+/* ---------- lobby ---------- */
+.ot .ot-bg{position:absolute;inset:0;overflow:hidden;background:linear-gradient(180deg,#050f20 0%,#0A1B33 48%,#0d2142 62%,#071428 100%)}
+.ot .ot-aur{position:absolute;width:90vmax;height:60vmax;border-radius:50%;opacity:.75;will-change:transform}
+.ot .a1{left:-28vmax;top:-34vmax;background:radial-gradient(closest-side,rgba(76,111,255,.5),transparent);animation:ot-aur 19s ease-in-out infinite alternate}
+.ot .a2{right:-34vmax;top:-26vmax;background:radial-gradient(closest-side,rgba(31,157,107,.24),transparent);animation:ot-aur 25s ease-in-out infinite alternate-reverse}
+.ot .a3{left:12vmax;bottom:-42vmax;background:radial-gradient(closest-side,rgba(58,91,217,.46),transparent);animation:ot-aur 29s ease-in-out infinite alternate}
+@keyframes ot-aur{to{transform:translate3d(12vmax,7vmax,0) scale(1.18) rotate(14deg)}}
+.ot .ot-room{position:absolute;inset:-3%;perspective:900px;perspective-origin:50% 44%}
+.ot .ot-hall{position:absolute;inset:0;transform-style:preserve-3d;transition:transform 1.7s var(--io);will-change:transform}
+.ot .ot-arch{position:absolute;left:50%;top:46%;width:min(1500px,150vw);height:min(900px,104vh);border-radius:30px 30px 6px 6px;transition:opacity 1.4s;
+  border:1px solid rgba(160,182,255,.34);background:linear-gradient(90deg,rgba(76,111,255,.2),transparent 7%,transparent 93%,rgba(76,111,255,.2)),linear-gradient(180deg,rgba(150,175,255,.16),transparent 12%)}
+.ot .ot-arch::before,.ot .ot-arch::after{content:"";position:absolute;top:7%;bottom:0;width:3px;border-radius:3px;background:linear-gradient(180deg,transparent,#a9bbff 30%,#4C6FFF 70%,transparent)}
+.ot .ot-arch::before{left:2.2%}.ot .ot-arch::after{right:2.2%}
+.ot .ot-arch i{position:absolute;left:50%;bottom:-30px;width:70%;height:60px;transform:translateX(-50%);background:radial-gradient(closest-side,rgba(120,150,255,.3),transparent)}
+.ot .ot-floor{position:absolute;left:50%;top:calc(46% + min(450px,52vh));width:1500px;height:3600px;margin-left:-750px;transform-origin:50% 0;transform:rotateX(-90deg) scaleY(1.2) translateY(-600px);
+  background:linear-gradient(90deg,transparent,rgba(76,111,255,.2) 50%,transparent),repeating-linear-gradient(0deg,rgba(140,165,255,.22) 0 2px,transparent 2px 150px),repeating-linear-gradient(90deg,rgba(140,165,255,.16) 0 2px,transparent 2px 150px)}
+.ot .ot-dust{position:absolute;inset:0;transition:transform .5s var(--out)}
+.ot .ot-dust i{position:absolute;width:var(--s);height:var(--s);border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,rgba(140,165,255,.5) 45%,transparent 72%);opacity:.55;animation:ot-dust 17s ease-in-out var(--d) infinite alternate}
+@keyframes ot-dust{to{transform:translate3d(46px,-120px,0) scale(1.7);opacity:.12}}
+.ot .ot-vig{position:absolute;inset:0;background:radial-gradient(120% 90% at 50% 42%,transparent 45%,rgba(3,9,20,.72))}
+
+/* ---------- top bar ---------- */
+.ot .ot-top{position:relative;z-index:5;display:flex;align-items:center;gap:16px;padding:14px 24px;flex:none}
+.ot .ot-brand{display:flex;align-items:center;gap:10px;font-size:15px;letter-spacing:-.01em}
+.ot .ot-brand b{font-weight:700}
+.ot .ot-count{font-size:13px;color:#b6c3e4;font-variant-numeric:tabular-nums;padding-left:16px;border-left:1px solid rgba(255,255,255,.18)}
+.ot .ot-tools,.ot .ot-ctrl{display:flex;gap:8px;margin-left:auto}
+.ot .ot-round{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);transition:background .2s,transform .2s,opacity .2s}
+.ot .ot-round:hover{background:rgba(255,255,255,.18)}
+.ot .ot-round:active{transform:scale(.94)}
+.ot .ot-round:disabled{opacity:.35;cursor:default}
+.ot .ot-round[data-ui="play"]{background:var(--acc);border-color:transparent}
+.ot .ot-round[data-ui="play"]:hover{background:var(--accb)}
+
+/* ---------- stage + room transitions ---------- */
+.ot .ot-stage{position:relative;z-index:2;flex:1;min-height:0;perspective:1500px;perspective-origin:50% 46%}
+.ot .ot-world{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .45s var(--out)}
+.ot .ot-scene{position:absolute;inset:0;display:grid;place-items:center;transform-style:preserve-3d;transition:transform 1.15s var(--out),opacity .6s}
+.ot .ot-scene.scrolls{overflow-y:auto;place-items:start center;padding:6px 0}
+.ot .from-fwd{transform:translateZ(-1100px) rotateX(5deg);opacity:0}
+.ot .from-back{transform:translateZ(620px);opacity:0}
+.ot .gone-fwd{transform:translateZ(760px);opacity:0;transition:transform .85s cubic-bezier(.6,0,.9,.5),opacity .5s .12s;pointer-events:none}
+.ot .gone-back{transform:translateZ(-1100px);opacity:0;transition-duration:.8s,.45s;pointer-events:none}
+.ot .ot-size,.ot .ot-sway{transform-style:preserve-3d}
+/* 3D wrappers share a depth-sorted space with the tilted window; keep them out of hit testing */
+.ot .ot-world,.ot .ot-scene,.ot .ot-size,.ot .ot-fit,.ot .ot-sway,.ot .ot-lobby,.ot .ot-booth,.ot .ot-halo,.ot .ot-counter,.ot .ot-plaque{pointer-events:none}
+.ot .ot-scene.scrolls,.ot .ot-win,.ot .ot-lobbycopy,.ot .ot-human{pointer-events:auto}
+.ot [inert] *{pointer-events:none}
+.ot .ot-size{position:relative}
+.ot .ot-fit{position:absolute;left:0;top:0;transform-origin:0 0;transform-style:preserve-3d}
+.ot .ot-sway{position:relative;width:100%;height:100%;animation:ot-sway 15s ease-in-out infinite alternate}
+@keyframes ot-sway{from{transform:rotateY(-6deg) rotateX(3.5deg)}to{transform:rotateY(5deg) rotateX(1.5deg)}}
+
+/* ---------- app window ---------- */
+.ot .ot-win{position:absolute;inset:0;display:flex;flex-direction:column;border-radius:18px;overflow:hidden;background:var(--soft);color:var(--navy);
+  box-shadow:0 0 0 1px rgba(170,190,255,.4),0 0 90px rgba(76,111,255,.28),0 50px 100px rgba(2,8,20,.65)}
+.ot .ot-chrome{display:flex;align-items:center;gap:7px;height:44px;flex:none;padding:0 16px;background:#fff;border-bottom:1px solid var(--line);font-size:13px}
+.ot .ot-chrome i{width:10px;height:10px;border-radius:50%;background:#d3dae6}
+.ot .ot-chrome>b{margin-left:10px;font-weight:600;white-space:nowrap}
+.ot .ot-pill{margin-left:auto;padding:3px 11px;border-radius:99px;background:#e9eefc;color:#2c49b8;font-weight:600;font-size:12.5px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.ot .ot-pill b{font-weight:700}
+.ot .ot-shell{display:flex;flex:1;min-height:0}
+.ot .ot-nav{width:172px;flex:none;display:flex;flex-direction:column;gap:4px;padding:16px 12px;background:linear-gradient(180deg,#0A1B33,#12284d);color:#b9c5e2;font-size:14px}
+.ot .ot-navlogo{display:flex;align-items:center;gap:9px;padding:0 8px 14px;color:#fff;font-weight:700}
+.ot .ot-navlogo .ot-glyph{width:22px;height:22px}
+.ot .ot-nav button{display:flex;align-items:center;gap:10px;min-height:40px;padding:0 10px;border-radius:10px;font-weight:500;transition:background .2s,color .2s}
+.ot .ot-nav button:hover,.ot .ot-nav button.is-hit{background:rgba(255,255,255,.12);color:#fff}
+.ot .ot-nav button.on{background:var(--acc);color:#fff;box-shadow:0 6px 18px rgba(58,91,217,.5)}
+.ot .ot-navfoot{margin-top:auto;display:flex;align-items:center;gap:8px;padding:10px 8px 0;font-size:13px;border-top:1px solid rgba(255,255,255,.12)}
+.ot .ot-body{flex:1;min-width:0;min-height:0;overflow:auto;padding:16px;scrollbar-width:thin;outline:none}
+.ot .ot-spot{position:absolute;left:-50%;top:-50%;width:200%;height:200%;pointer-events:none;opacity:0;transition:transform .85s var(--io),opacity .45s;background:radial-gradient(circle at 50% 50%,transparent 90px,rgba(10,27,51,.17) 320px)}
+.ot .ot-spot.on{opacity:1}
+.ot .is-hit{transform:scale(.97)}
+
+/* floating glass labels */
+.ot .ot-float{position:absolute;transform:translateZ(var(--z));pointer-events:none}
+.ot .ot-float span{display:flex;align-items:center;gap:8px;padding:10px 15px;border-radius:14px;font-size:14px;font-weight:600;white-space:nowrap;color:#fff;
+  background:linear-gradient(135deg,rgba(62,88,160,.94),rgba(18,35,61,.94));border:1px solid rgba(190,205,255,.45);box-shadow:0 18px 40px rgba(2,8,20,.5),inset 0 1px 0 rgba(255,255,255,.25);animation:ot-bob 6s ease-in-out var(--d) infinite alternate}
+@keyframes ot-bob{from{transform:translateY(-7px)}to{transform:translateY(9px)}}
+
+/* buttons */
+.ot .ot-btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:44px;padding:0 20px;border-radius:11px;background:var(--acc);color:#fff;font-weight:600;font-size:15px;white-space:nowrap;box-shadow:0 8px 22px rgba(58,91,217,.35);transition:background .2s,transform .2s,box-shadow .2s}
+.ot .ot-btn:hover{background:#2f4dc2;box-shadow:0 12px 28px rgba(58,91,217,.45)}
+/* No transform on :active: inside a tilted window it can move the hit target mid-click */
+.ot .ot-btn:active{background:#263f9f;box-shadow:0 2px 6px rgba(58,91,217,.4)}
+.ot .ot-btn.ghost:active{background:#dfe6f6}
+.ot .ot-btn.is-hit{transform:scale(.96)}
+.ot .ot-btn.ghost{background:#fff;color:var(--navy);box-shadow:inset 0 0 0 1px #cbd4e3}
+.ot .ot-btn.ghost:hover{background:#eef2fb}
+.ot .ot-btn:disabled{opacity:.5;cursor:default;transform:none}
+.ot .ot-eyebrow{display:block;font-size:13px;font-weight:600;color:#a9bbff}
+
+/* ---------- 0 welcome ---------- */
+.ot .ot-lobby{position:absolute;inset:0;display:grid;grid-template-columns:1fr 1.05fr;align-items:center;gap:30px;transform-style:preserve-3d}
+.ot .ot-lobbycopy{transform:translateZ(50px)}
+.ot .ot-h1{margin:14px 0 18px;font-size:49px;line-height:1.08;font-weight:800;letter-spacing:-.03em;text-wrap:balance}
+.ot .ot-h1 em{color:#a9bbff}
+.ot .ot-lead{max-width:420px;margin-bottom:28px;font-size:17px;line-height:1.6;color:#cdd7ef}
+.ot .ot-enter{min-height:52px;padding:0 26px;font-size:16px}
+.ot .ot-booth{position:relative;height:540px;transform-style:preserve-3d}
+.ot .ot-halo{position:absolute;left:50%;top:43%;width:0;height:0}
+.ot .ot-halo::before{content:"";position:absolute;width:520px;height:520px;left:-260px;top:-260px;border-radius:50%;background:radial-gradient(closest-side,rgba(120,150,255,.5),rgba(76,111,255,.16) 60%,transparent)}
+.ot .ot-halo i{position:absolute;border-radius:50%;border:1px solid rgba(180,198,255,.4);width:390px;height:390px;left:-195px;top:-195px;animation:ot-halo 9s linear infinite}
+.ot .ot-halo i:nth-child(2){animation-delay:-3s}.ot .ot-halo i:nth-child(3){animation-delay:-6s}
+@keyframes ot-halo{from{transform:scale(.8);opacity:0}25%{opacity:1}to{transform:scale(1.42);opacity:0}}
+.ot .ot-human{position:relative;overflow:hidden}
+.ot .ot-humanhost{position:absolute;inset:0;display:flex;align-items:flex-end;justify-content:center;transform-origin:50% 100%}
+.ot .ot-humanhost>*{flex:none}
+.ot .ot-bust{width:100%;height:100%}
+.ot .ot-human-xl{position:absolute;left:50%;bottom:104px;width:400px;height:410px;margin-left:-200px}
+.ot .ot-bl{animation:ot-blink 5s infinite;transform-origin:100px 90px}
+@keyframes ot-blink{0%,95%,100%{transform:scaleY(1)}97%{transform:scaleY(.1)}}
+.ot.is-talking .ot-mouth{animation:ot-talk .32s ease-in-out infinite alternate;transform-origin:100px 114px}
+@keyframes ot-talk{to{transform:scaleY(1.9)}}
+.ot .ot-counter{position:absolute;left:0;right:0;bottom:0;height:132px;transform:translateZ(60px)}
+.ot .ot-countertop{height:16px;margin:0 -14px;border-radius:9px;background:linear-gradient(180deg,#fff,#b8c7f3);box-shadow:0 0 40px rgba(130,155,255,.65)}
+.ot .ot-counterface{display:flex;align-items:center;gap:12px;height:116px;padding:0 28px;border-radius:0 0 22px 22px;background:linear-gradient(180deg,#1b3364,#0d1d3a);border:1px solid rgba(170,190,255,.3);border-top:0;font-size:20px;letter-spacing:-.01em}
+.ot .ot-counterface span{margin-left:auto;font-size:14px;letter-spacing:0;color:#c3cfee}
+.ot .ot-counterface span::before{content:"";display:inline-block;width:8px;height:8px;margin-right:8px;border-radius:50%;background:#35c48b}
+.ot .ot-plaque{position:absolute;display:flex;align-items:center;gap:11px;padding:13px 17px;border-radius:15px;font-size:14px;line-height:1.3;color:#cdd7ef;background:linear-gradient(135deg,rgba(62,88,160,.9),rgba(18,35,61,.92));border:1px solid rgba(190,205,255,.42);box-shadow:0 20px 44px rgba(2,8,20,.5),inset 0 1px 0 rgba(255,255,255,.22);opacity:0;transform:translate3d(0,40px,-60px);transition:transform 1s var(--out),opacity .6s}
+.ot .ot-plaque b{display:block;color:#fff;font-size:15px}
+.ot .ot-plaque.on{opacity:1}
+.ot .p1{left:-22px;top:92px}.ot .p1.on{transform:translateZ(110px)}
+.ot .p2{right:-4px;top:180px}.ot .p2.on{transform:translateZ(150px)}
+.ot .p3{left:-6px;top:290px}.ot .p3.on{transform:translateZ(130px)}
+
+/* ---------- 1 inbox ---------- */
+.ot .ot-inbox{display:grid;grid-template-columns:1.15fr 1fr;gap:14px;height:100%}
+.ot .ot-list{display:flex;flex-direction:column;min-height:0;min-width:0}
+.ot .ot-filters,.ot .ot-try{display:flex;gap:6px;margin-bottom:10px}
+.ot .ot-filters button,.ot .ot-try button{min-height:32px;padding:0 13px;border-radius:99px;font-size:13px;font-weight:600;color:var(--slate);background:#fff;box-shadow:inset 0 0 0 1px var(--line);transition:background .2s,color .2s,transform .2s}
+.ot .ot-filters button:hover,.ot .ot-try button:hover{background:#e9eefc}
+.ot .ot-filters [aria-pressed="true"],.ot .ot-try .on{background:var(--navy);color:#fff;box-shadow:none}
+.ot .ot-rows{flex:1;min-height:0;display:flex;flex-direction:column;gap:5px}
+.ot .ot-row{flex:1 1 0;min-height:44px;max-height:52px;display:flex;align-items:center;gap:11px;padding:0 12px;border-radius:11px;background:#fff;box-shadow:0 1px 3px rgba(10,27,51,.08);opacity:0;transform:translateX(-26px) scale(.97);visibility:hidden;transition:transform .6s var(--out),opacity .35s,box-shadow .25s}
+.ot .ot-row.on{opacity:1;transform:none;visibility:visible}
+.ot .ot-row:hover{box-shadow:0 6px 18px rgba(10,27,51,.13)}
+.ot .ot-row.dim{opacity:.22}
+.ot .ot-row.sel{box-shadow:0 0 0 2px var(--acc),0 10px 26px rgba(58,91,217,.24)}
+.ot .ot-ava{display:grid;place-items:center;width:32px;height:32px;flex:none;border-radius:10px;background:#e9eefc;color:var(--acc)}
+.ot .ot-rowtx{min-width:0;flex:1;line-height:1.25}
+.ot .ot-rowtx b,.ot .ot-rowtx span{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ot .ot-rowtx b{font-size:12.5px;font-weight:600;color:var(--slate)}
+.ot .ot-rowtx span{font-size:14px;font-weight:500}
+.ot .ot-tag{flex:none;padding:3px 10px;border-radius:99px;font-size:12px;font-weight:700;white-space:nowrap;opacity:0;transform:scale(.5);transition:transform .5s var(--out),opacity .25s}
+.ot .sorted .ot-tag,.ot .ot-tag.on{opacity:1;transform:none}
+.ot .t-done{background:#dcf3e9;color:#0f6a46;box-shadow:0 0 18px rgba(31,157,107,.28)}
+.ot .t-wait{background:#fbecd4;color:#824f07;box-shadow:0 0 18px rgba(199,126,20,.32)}
+.ot .ot-read{position:relative;border-radius:14px;background:#fff;box-shadow:0 1px 3px rgba(10,27,51,.08);overflow:hidden}
+.ot .ot-readempty{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;color:var(--slate);font-size:14px}
+.ot .ot-readempty .ot-ic{width:34px;height:34px;color:#9fb0e6}
+.ot .ot-readin{display:flex;flex-direction:column;gap:12px;padding:18px;height:100%;opacity:0;transform:translateX(24px);transition:transform .6s var(--out),opacity .35s}
+.ot .ot-readin.on{opacity:1;transform:none}
+.ot .ot-readhead{display:flex;align-items:center;gap:10px;font-size:15px}
+.ot .ot-readhead .ot-tag{margin-left:auto}
+.ot .ot-bub{padding:12px 15px;border-radius:14px;font-size:15px;line-height:1.5}
+.ot .ot-bub small{display:block;margin-bottom:2px;font-size:12.5px;font-weight:600;opacity:.8}
+.ot .ot-bub.in{background:var(--soft);border:1px solid var(--line);border-top-left-radius:4px;margin-right:24px}
+.ot .ot-bub.out{background:var(--acc);color:#fff;border-top-right-radius:4px;margin-left:24px}
+.ot .ot-bub.out small{opacity:.9}
+.ot .ot-bub.hold{background:#fdf5e8;border:1px solid #f0d9b3;color:#5f3a05;margin-left:24px}
+.ot .ot-facts{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:auto;padding-top:14px;border-top:1px solid var(--line);font-size:14px}
+.ot .ot-facts small{display:block;font-size:12.5px;color:var(--slate)}
+
+/* ---------- 2 replies ---------- */
+.ot .ot-replies{display:grid;grid-template-columns:240px 1fr;gap:14px;height:100%}
+.ot .ot-tpls{display:flex;flex-direction:column;gap:8px}
+.ot .ot-label{font-size:13px;font-weight:600;color:var(--slate)}
+.ot .ot-tpls button{display:flex;align-items:center;gap:11px;padding:12px;border-radius:12px;background:#fff;box-shadow:inset 0 0 0 1px var(--line);line-height:1.35;font-size:14px;transition:box-shadow .25s,transform .25s}
+.ot .ot-tpls button .ot-ic{color:var(--acc)}
+.ot .ot-tpls button b{display:block;font-weight:600}
+.ot .ot-tpls button em{font-size:12.5px;font-weight:600;color:#824f07}
+.ot .ot-tpls button.on{box-shadow:0 0 0 2px var(--acc),0 10px 24px rgba(58,91,217,.18)}
+.ot .ot-tpls button.ok em{color:#0f6a46}
+.ot .ot-meter{margin-top:auto;padding:16px;border-radius:14px;background:linear-gradient(135deg,#0A1B33,#1c3873);color:#c5d0ec;font-size:14px}
+.ot .ot-meter b{display:block;font-size:46px;line-height:1.05;font-weight:800;letter-spacing:-.03em;color:#fff;transition:transform .4s var(--out);transform-origin:0 100%}
+.ot .ot-meter.bump b{transform:scale(1.3)}
+.ot .ot-editor{position:relative;display:flex;flex-direction:column;gap:13px;padding:18px;border-radius:14px;background:#fff;box-shadow:0 1px 3px rgba(10,27,51,.08);overflow:hidden}
+.ot .ot-gate{display:flex;align-items:center;gap:9px;padding:9px 13px;border-radius:10px;font-size:14px;font-weight:600;background:#fdf5e8;color:#744505;transition:background .4s,color .4s}
+.ot .approved .ot-gate{background:#dcf3e9;color:#0f6a46}
+.ot .ot-editor .out{position:relative;margin-left:70px;font-size:16px;line-height:1.55}
+.ot .ot-editor .out .ot-ghost{display:block;visibility:hidden}
+.ot .ot-editor .out .ot-typed{position:absolute;left:15px;right:15px}
+.ot .ot-caret{display:none}
+.ot .typing .ot-typed::after{content:"";display:inline-block;width:2px;height:1.05em;margin-left:2px;vertical-align:-.16em;background:#fff;animation:ot-caret .8s steps(2) infinite}
+@keyframes ot-caret{50%{opacity:0}}
+.ot .ot-editor .in{margin-right:120px}
+.ot .ot-actions{display:flex;gap:10px;justify-content:flex-end;margin-top:auto}
+.ot .ot-seal{position:absolute;right:34px;bottom:88px;display:flex;flex-direction:column;align-items:center;justify-content:center;width:128px;height:128px;border-radius:50%;color:#0f6a46;background:#f1fbf6;border:3px solid var(--green);box-shadow:0 0 0 7px #f1fbf6,0 18px 40px rgba(31,157,107,.34);font-size:13px;line-height:1.3;opacity:0;transform:scale(2.2) rotate(18deg);transition:transform .5s var(--out),opacity .2s;pointer-events:none}
+.ot .ot-seal .ot-ic{width:30px;height:30px;stroke-width:2.4}
+.ot .ot-seal b{font-size:16px}
+.ot .approved .ot-seal{opacity:1;transform:rotate(-9deg)}
+
+/* ---------- 3 routing ---------- */
+.ot .ot-routing{display:grid;grid-template-columns:350px 1fr;grid-template-rows:1fr 92px;gap:14px;height:100%}
+.ot .ot-orbitbox{--r:134px;position:relative;border-radius:16px;overflow:hidden;background:radial-gradient(circle at 50% 50%,#264a9c,#0A1B33 68%)}
+.ot .ot-ring{position:absolute;left:50%;top:50%;width:calc(var(--r)*2);height:calc(var(--r)*2);margin:calc(var(--r)*-1);border-radius:50%;border:1px dashed rgba(180,198,255,.4)}
+.ot .ot-ring.r2{transform:scale(.64);border-style:solid;opacity:.5}
+.ot .ot-orbit{position:absolute;left:50%;top:50%;width:0;height:0;animation:ot-spin 52s linear infinite}
+.ot .ot-orbitbox:hover .ot-orbit,.ot .ot-orbitbox:hover .ot-sat span{animation-play-state:paused}
+@keyframes ot-spin{to{transform:rotate(360deg)}}
+.ot .ot-sat{position:absolute;width:0;height:0;transform:rotate(var(--a))}
+.ot .ot-sat button{position:absolute;left:calc(var(--r) - 23px);top:-23px;width:46px;height:46px;transform:rotate(calc(var(--a)*-1))}
+.ot .ot-sat button span{display:grid;place-items:center;width:46px;height:46px;border-radius:50%;color:var(--navy);background:linear-gradient(145deg,#fff,#cbd7fb);box-shadow:0 8px 22px rgba(2,8,20,.5);animation:ot-spin 52s linear infinite reverse;transition:background .2s,color .2s}
+.ot .ot-sat button:hover span,.ot .ot-sat.on button span{background:var(--accb);color:#fff}
+.ot .ot-pulse{position:absolute;left:-3px;top:-3px;width:7px;height:7px;border-radius:50%;background:#c5d2ff;box-shadow:0 0 12px #8fa8ff;animation:ot-pulse 5.6s linear var(--d) infinite}
+@keyframes ot-pulse{0%{transform:translateX(calc(var(--r) - 24px));opacity:0}8%{opacity:1}40%{transform:translateX(56px);opacity:1}46%,100%{transform:translateX(46px);opacity:0}}
+.ot .ot-hub{position:absolute;left:50%;top:50%;width:112px;height:112px;margin:-56px;display:flex;flex-direction:column;align-items:center;justify-content:center;border-radius:50%;text-align:center;font-size:12px;line-height:1.25;color:#c5d0ec;background:#0A1B33;border:1px solid rgba(180,198,255,.6);box-shadow:0 0 50px rgba(76,111,255,.65)}
+.ot .ot-hub b{color:#fff;font-size:13px;margin-top:3px}
+.ot .ot-flow{display:flex;flex-direction:column;gap:9px;min-width:0}
+.ot .ot-try{margin:0;flex-wrap:wrap}
+.ot .ot-node{position:relative;flex:1;display:flex;align-items:center;gap:12px;padding:8px 14px;border-radius:12px;background:#fff;box-shadow:inset 0 0 0 1px var(--line);font-size:14px;line-height:1.35;opacity:.5;transition:opacity .35s,transform .5s var(--out),box-shadow .35s}
+.ot .ot-node .ot-ic{color:var(--slate)}
+.ot .ot-node b{display:block;font-size:15px;font-weight:600}
+.ot .ot-node em{font-size:13px;color:var(--slate)}
+.ot .ot-node.on{opacity:1;transform:translateX(4px);box-shadow:0 0 0 2px var(--acc),0 12px 28px rgba(58,91,217,.22)}
+.ot .ot-node.on .ot-ic{color:var(--acc)}
+.ot .ot-node.warn.on{box-shadow:0 0 0 2px var(--amber),0 12px 28px rgba(199,126,20,.22)}
+.ot .ot-node.warn.on .ot-ic{color:#9a5f0a}
+.ot .ot-split{flex:1;display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.ot .ot-night{grid-column:1/-1;position:relative;display:flex;align-items:center;gap:16px;padding:0 20px 0 92px;border-radius:14px;overflow:hidden;background:linear-gradient(90deg,#dbe5ff,#f7f9ff);transition:color .8s}
+.ot .ot-sky{position:absolute;inset:0;background:linear-gradient(90deg,#0A1B33,#1e3c80);opacity:0;transition:opacity 1.1s}
+.ot .ot-disc{position:absolute;left:28px;top:50%;width:40px;height:40px;margin-top:-20px;border-radius:50%;background:#fff;box-shadow:0 0 0 7px rgba(255,255,255,.6),0 0 40px #fff;transition:transform 1.1s var(--out)}
+.ot .ot-disc::after{content:"";position:absolute;inset:0;border-radius:50%;background:#132a55;transform:translate(60px,-30px);opacity:0;transition:transform 1.1s var(--out),opacity .5s}
+.ot .ot-wave{position:absolute;left:0;bottom:-6px;width:200%;height:60px;fill:rgba(76,111,255,.17);animation:ot-wave 14s linear infinite}
+.ot .ot-wave.w2{fill:rgba(76,111,255,.13);animation-duration:22s;animation-direction:reverse}
+@keyframes ot-wave{to{transform:translateX(-50%)}}
+.ot .ot-nighttx{position:relative;font-size:14px;line-height:1.4}
+.ot .ot-nighttx b{display:block;font-size:16px}
+.ot .night .ot-night{color:#fff}
+.ot .night .ot-sky{opacity:1}
+.ot .night .ot-wave{fill:rgba(130,155,255,.24)}
+.ot .night .ot-disc{box-shadow:0 0 34px rgba(255,255,255,.35)}
+.ot .night .ot-disc::after{transform:translate(13px,-6px);opacity:1}
+.ot .ot-switch{position:relative;flex:none;margin-left:auto;width:58px;height:32px;border-radius:99px;background:#8592ab;transition:background .3s}
+.ot .ot-switch::before{content:"";position:absolute;inset:-6px}
+.ot .ot-switch i{position:absolute;left:4px;top:4px;width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:0 2px 6px rgba(2,8,20,.3);transition:transform .4s var(--out)}
+.ot .ot-switch[aria-checked="true"]{background:var(--accb)}
+.ot .ot-switch[aria-checked="true"] i{transform:translateX(26px)}
+
+/* ---------- 4 dashboard ---------- */
+.ot .ot-dash{display:grid;grid-template-columns:1.15fr 1fr;grid-template-rows:auto 1fr auto;gap:12px;height:100%}
+.ot .ot-tiles{grid-column:1/-1;display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.ot .ot-tile,.ot .ot-panel{border-radius:13px;background:#fff;box-shadow:0 1px 3px rgba(10,27,51,.1)}
+.ot .ot-tile{padding:11px 15px;font-size:13px;color:var(--slate);line-height:1.35;opacity:.2;transform:translateY(16px);transition:transform .8s var(--out),opacity .5s}
+.ot .ot-tile.on{opacity:1;transform:none}
+.ot .ot-tile:nth-child(2){transition-delay:.08s}.ot .ot-tile:nth-child(3){transition-delay:.16s}.ot .ot-tile:nth-child(4){transition-delay:.24s}
+.ot .ot-tile b{display:block;font-size:31px;line-height:1.2;font-weight:800;letter-spacing:-.03em;color:var(--navy)}
+.ot .ot-tile em{font-size:12.5px}
+.ot .ot-panel{display:flex;flex-direction:column;min-width:0;padding:13px 16px}
+.ot .ot-ptitle{display:flex;flex-wrap:wrap;gap:0 10px;justify-content:space-between;align-items:baseline;font-size:14px}
+.ot .ot-ptitle b{font-weight:600}
+.ot .ot-ptitle span{font-size:12.5px;color:var(--slate)}
+.ot .ot-bars{flex:1;min-height:110px;display:flex;gap:12px;margin-top:10px}
+.ot .ot-bars button{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;gap:6px;font-size:12px;color:var(--slate)}
+.ot .ot-bars i{position:relative;flex:1;width:100%;max-width:38px;border-bottom:1px solid #cbd4e3;overflow:hidden}
+.ot .ot-bars i::after{content:"";position:absolute;inset:0;border-radius:4px 4px 0 0;background:var(--acc);transform:translateY(100%);transition:transform 1.1s var(--out),background .2s}
+.ot .ot-bars.on i::after{transform:translateY(calc((1 - var(--h))*100%))}
+.ot .ot-bars button:nth-child(2) i::after{transition-delay:.07s}.ot .ot-bars button:nth-child(3) i::after{transition-delay:.14s}.ot .ot-bars button:nth-child(4) i::after{transition-delay:.21s}.ot .ot-bars button:nth-child(5) i::after{transition-delay:.28s}.ot .ot-bars button:nth-child(6) i::after{transition-delay:.35s}
+.ot .ot-bars button:hover i::after,.ot .ot-bars .sel i::after{background:var(--navy)}
+.ot .ot-bars .sel{color:var(--navy);font-weight:700}
+.ot .ot-bars span{max-width:100%;white-space:nowrap}
+.ot .ot-pline svg{flex:1;width:100%;min-height:0;margin-top:8px;overflow:visible}
+.ot .ot-pline path{fill:none}
+.ot .ot-pline .g{stroke:var(--line)}
+.ot .ot-pline .v{stroke:#9aa7c0;stroke-dasharray:3 4}
+.ot .ot-pline text{font-size:12px;fill:var(--slate)}
+.ot .ot-pline .ln{stroke:var(--acc);stroke-width:2.5;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1.9s var(--io)}
+.ot .ot-pline .ar{fill:rgba(58,91,217,.1);opacity:0;transition:opacity .8s 1.3s}
+.ot .ot-pline circle{fill:var(--acc);stroke:#fff;stroke-width:2;opacity:0;transition:opacity .3s 1.8s}
+.ot .ot-pline.on .ln{stroke-dashoffset:0}
+.ot .ot-pline.on .ar,.ot .ot-pline.on circle{opacity:1}
+.ot .ot-num{font-size:31px;font-weight:800;letter-spacing:-.03em;line-height:1.4;font-variant-numeric:tabular-nums}
+.ot .ot-bar{height:7px;border-radius:9px;background:#e6ebf6;overflow:hidden;margin-top:auto}
+.ot .ot-bar i{display:block;height:100%;border-radius:9px;background:var(--acc);transform:scaleX(0);transform-origin:0 0}
+.ot .ot-drillrow{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:7px}
+.ot .ot-drillrow .ot-btn{min-height:36px;padding:0 14px;font-size:14px;box-shadow:none}
+
+/* ---------- 5 handoff ---------- */
+.ot .ot-hand{display:grid;grid-template-columns:270px 1fr;grid-template-rows:auto 1fr auto;gap:14px 16px;height:100%}
+.ot .ot-keycard{grid-row:1/4;position:relative;overflow:hidden;display:flex;flex-direction:column;padding:22px;border-radius:18px;color:#fff;background:linear-gradient(150deg,#2c4bb5,#12233D 58%,#0A1B33);box-shadow:0 22px 44px rgba(10,27,51,.4),inset 0 1px 0 rgba(255,255,255,.35);transform:perspective(900px) rotateY(-38deg);transition:transform 1.5s var(--out)}
+.ot .ot-keycard.on{transform:none}
+.ot .ot-keycard .ot-glyph{width:44px;height:44px;margin-bottom:auto}
+.ot .ot-keycard>b{margin:4px 0 14px;font-size:27px;line-height:1.15;font-weight:800;letter-spacing:-.02em}
+.ot .ot-keycard li{display:flex;gap:9px;padding:9px 0;font-size:14px;line-height:1.4;border-top:1px solid rgba(255,255,255,.16)}
+.ot .ot-keycard li .ot-ic{color:#a9bbff}
+.ot .ot-sheen{position:absolute;top:-40%;left:-70%;width:50%;height:180%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.2),transparent);transform:rotate(18deg);animation:ot-sheen 6.5s ease-in-out infinite}
+@keyframes ot-sheen{0%,40%{transform:translateX(0) rotate(18deg)}80%,100%{transform:translateX(520%) rotate(18deg)}}
+.ot .ot-steps{position:relative;display:grid;grid-template-columns:repeat(4,1fr);padding:4px 0}
+.ot .ot-step{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;gap:7px;font-size:13px;font-weight:600;color:var(--slate);text-align:center;line-height:1.3;transition:color .4s}
+.ot .ot-step i{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:#fff;box-shadow:inset 0 0 0 2px #cbd4e3;transition:background .4s,color .4s,transform .6s var(--out),box-shadow .4s}
+.ot .ot-step.on{color:var(--navy)}
+.ot .ot-step.on i{background:var(--acc);color:#fff;transform:scale(1.1);box-shadow:0 6px 18px rgba(58,91,217,.45)}
+.ot .ot-step:nth-child(4).on i{background:var(--green);box-shadow:0 6px 18px rgba(31,157,107,.45)}
+.ot .ot-stepbar{position:absolute;left:12.5%;right:12.5%;top:20px;height:3px;background:#dbe2ef}
+.ot .ot-stepbar i{display:block;height:100%;background:var(--acc);transform:scaleX(0);transform-origin:0 0;transition:transform 1s var(--out)}
+.ot .ot-plans{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.ot .ot-plan{display:grid;grid-template-columns:auto 1fr;align-content:center;gap:2px 10px;align-items:baseline;padding:13px 16px;border-radius:14px;background:#fff;box-shadow:inset 0 0 0 1px var(--line);opacity:.35;transform:translateY(18px);transition:transform .7s var(--out),opacity .5s,box-shadow .25s}
+.ot .ot-plan.on{opacity:1;transform:none}
+.ot .ot-plan:hover{box-shadow:0 0 0 2px var(--acc),0 14px 30px rgba(58,91,217,.2)}
+.ot .ot-pn{grid-column:1/-1;font-size:14px;font-weight:600}
+.ot .ot-pp{font-size:29px;font-weight:800;letter-spacing:-.03em;line-height:1.2}
+.ot .ot-pd{font-size:13px;line-height:1.3;color:var(--slate)}
+.ot .ot-pb{grid-column:1/-1;display:flex;align-items:center;gap:4px;margin-top:5px;font-size:14px;font-weight:700;color:var(--acc)}
+.ot .ot-pb .ot-ic{width:15px;height:15px;stroke-width:2.4;transition:transform .2s}
+.ot .ot-plan:hover .ot-pb .ot-ic{transform:translateX(4px)}
+.ot .ot-plan.feat{background:var(--navy);color:#fff;box-shadow:0 14px 32px rgba(10,27,51,.3)}
+.ot .feat .ot-pd{color:#c0cce9}.ot .feat .ot-pb{color:#b3c3ff}
+.ot .ot-ctas{display:flex;gap:10px}
+.ot .ot-ctas .ot-btn:first-child{flex:1}
+
+/* ---------- guide dock ---------- */
+.ot .ot-dock{position:relative;z-index:5;flex:none;display:grid;grid-template-columns:auto 1fr auto;gap:10px 20px;align-items:center;padding:12px 28px 18px;background:linear-gradient(180deg,transparent,rgba(4,11,24,.85) 45%)}
+.ot .ot-guide{position:relative;width:78px;height:78px}
+.ot .ot-human-sm{width:78px;height:78px;border-radius:50%;background:radial-gradient(circle at 50% 35%,#6f8cff,#12233D);box-shadow:0 0 0 2px rgba(190,205,255,.65),0 0 34px rgba(76,111,255,.5)}
+.ot.is-talking .ot-guide::before{content:"";position:absolute;inset:-2px;border-radius:50%;border:2px solid #8fa8ff;animation:ot-ping 1.6s ease-out infinite}
+@keyframes ot-ping{to{transform:scale(1.36);opacity:0}}
+.ot .ot-on{position:absolute;right:3px;bottom:5px;width:15px;height:15px;border-radius:50%;background:#35c48b;border:3px solid #0A1B33}
+.ot .ot-title{font-size:20px;font-weight:700;letter-spacing:-.02em;line-height:1.3}
+.ot .ot-cap{max-width:860px;min-height:3em;font-size:16px;line-height:1.5;color:#8f9fc4}
+.ot .ot-cap span{transition:color .3s}
+.ot .ot-cap .on{color:#fff}
+.ot .ot-rail{grid-column:1/-1;display:grid;grid-template-columns:repeat(6,1fr);gap:8px}
+.ot .ot-rail button{padding:9px 0 0;font-size:13px;color:#9fafd3;transition:color .2s}
+.ot .ot-rail button:hover,.ot .ot-rail .on{color:#fff}
+.ot .ot-rail .on{font-weight:600}
+.ot .ot-rail i{display:block;height:4px;margin-bottom:5px;border-radius:9px;background:rgba(255,255,255,.18);overflow:hidden}
+.ot .ot-rail b{display:block;height:100%;border-radius:9px;background:linear-gradient(90deg,#4C6FFF,#b9c8ff);transform:scaleX(0);transform-origin:0 0}
+.ot[data-scene="0"]:not(.is-m) .ot-guide{display:none}
+.ot[data-scene="0"]:not(.is-m) .ot-say{grid-column:1/3}
+
+/* ---------- ghost cursor + orbs ---------- */
+.ot .ot-fx{position:absolute;inset:0;z-index:6;overflow:hidden;pointer-events:none}
+.ot .ot-fly{position:absolute;left:0;top:0;display:grid;place-items:center;width:46px;height:46px;border-radius:50%;color:#fff;background:radial-gradient(circle at 32% 26%,#b9c8ff,#4C6FFF 46%,#22409f);box-shadow:0 0 34px rgba(110,140,255,.85),inset 0 1px 2px rgba(255,255,255,.6)}
+.ot .ot-cursor{position:absolute;left:0;top:0;z-index:7;pointer-events:none;opacity:0;transform:translate3d(50vw,70vh,0);transition:transform .85s var(--io),opacity .3s}
+.ot .ot-cursor.on{opacity:1}
+.ot .ot-cursor svg{width:32px;height:32px;margin:-3px 0 0 -5px;fill:var(--navy);stroke:#fff;stroke-width:1.6;stroke-linejoin:round;filter:drop-shadow(0 5px 9px rgba(2,8,20,.5))}
+.ot .ot-cursor i{position:absolute;left:-26px;top:-26px;width:52px;height:52px;border-radius:50%;border:2px solid var(--accb);background:rgba(76,111,255,.25);opacity:0}
+.ot .ot-cursor.tap i{animation:ot-tap .6s ease-out}
+.ot .ot-cursor.tap svg{animation:ot-press .3s}
+@keyframes ot-tap{from{transform:scale(.15);opacity:1}to{transform:scale(1.25);opacity:0}}
+@keyframes ot-press{50%{transform:scale(.8)}}
+
+/* ---------- mobile ---------- */
+.ot.is-m .ot-top{padding:8px 12px;gap:10px}
+.ot.is-m .ot-count{padding-left:10px}
+.ot.is-m .ot-sway{animation:none}
+.ot.is-m .ot-float{display:none}
+.ot.is-m .ot-win{border-radius:15px}
+.ot.is-m .ot-chrome{height:38px;padding:0 12px}
+.ot.is-m .ot-shell{flex-direction:column}
+.ot.is-m .ot-nav{width:auto;flex-direction:row;padding:5px;gap:3px}
+.ot.is-m .ot-navlogo,.ot.is-m .ot-navfoot{display:none}
+.ot.is-m .ot-nav button{flex:1;min-width:0;justify-content:center;gap:6px;min-height:40px;padding:0 6px;font-size:13px}
+.ot.is-m .ot-nav button span{display:none}
+.ot.is-m .ot-nav button.on{flex:2.4}
+.ot.is-m .ot-nav button.on span{display:inline}
+.ot.is-m .ot-body{padding:10px;overflow-x:hidden}
+.ot.is-m .ot-dock{grid-template-columns:auto 1fr;gap:8px 12px;padding:8px 14px max(12px,env(safe-area-inset-bottom))}
+.ot.is-m .ot-guide,.ot.is-m .ot-human-sm{width:52px;height:52px}
+.ot.is-m .ot-guide{align-self:start}
+.ot.is-m .ot-on{width:13px;height:13px;right:0;bottom:1px}
+.ot.is-m .ot-title{font-size:17px}
+.ot.is-m .ot-cap{font-size:15px;line-height:1.42;min-height:7.1em}
+.ot.is-m .ot-ctrl{grid-column:1/-1;grid-row:3;justify-content:center;margin:0;gap:14px}
+.ot.is-m .ot-rail{gap:5px}
+.ot.is-m .ot-rail span{display:none}
+.ot.is-m .ot-rail button{padding:10px 0}
+.ot.is-m .ot-rail i{margin:0}
+.ot.is-m .ot-lobby{display:flex;flex-direction:column;justify-content:space-between;gap:8px;text-align:center}
+.ot.is-m .ot-lobbycopy{transform:none;padding-top:4px}
+.ot.is-m .ot-h1{margin:4px 0 8px;font-size:32px}
+.ot.is-m .ot-lead{margin:0 auto 14px;font-size:15px;line-height:1.5;max-width:330px}
+.ot.is-m .ot-enter{min-height:48px}
+.ot.is-m .ot-booth{flex:1;min-height:170px;height:auto;width:100%;overflow:hidden;text-align:left}
+.ot.is-m .ot-human-xl{top:0;bottom:60px;height:auto;width:240px;margin-left:-120px}
+.ot.is-m .ot-counter{height:72px;left:10px;right:10px;transform:none}
+.ot.is-m .ot-countertop{height:10px}
+.ot.is-m .ot-counterface{height:62px;font-size:15px;padding:0 14px}
+.ot.is-m .ot-counterface span{font-size:13px}
+.ot.is-m .ot-halo i{width:240px;height:240px;left:-120px;top:-120px}
+.ot.is-m .ot-halo::before{width:340px;height:340px;left:-170px;top:-170px}
+.ot.is-m .ot-plaque{padding:8px 11px;gap:8px;font-size:12.5px;border-radius:12px}
+.ot.is-m .ot-plaque b{font-size:13px}
+.ot.is-m .ot-plaque.on{transform:none}
+.ot.is-m .p1{left:2px;top:8%}.ot.is-m .p2{right:2px;top:26%}.ot.is-m .p3{left:2px;top:48%}
+.ot.is-m .ot-inbox,.ot.is-m .ot-replies,.ot.is-m .ot-routing,.ot.is-m .ot-hand{display:flex;flex-direction:column;height:auto;min-height:100%;gap:10px}
+.ot.is-m .ot-row{flex:none;height:48px;padding:0 9px}
+.ot.is-m .ot-read{min-height:0}
+.ot.is-m .ot-read:not(.on){display:none}
+.ot.is-m .ot-read.on{position:sticky;bottom:0;box-shadow:0 -10px 34px rgba(10,27,51,.24),0 0 0 1px var(--line)}
+.ot.is-m .ot-readin{padding:12px;gap:8px}
+.ot.is-m .ot-bub{padding:8px 12px;font-size:14px}
+.ot.is-m .ot-readin .ot-bub.in{display:none}
+.ot.is-m .ot-readin .ot-bub{margin:0}
+.ot.is-m .ot-facts{padding-top:8px;margin:0}
+.ot.is-m .ot-tpls{display:grid;grid-template-columns:1fr 1fr}
+.ot.is-m .ot-label,.ot.is-m .ot-meter,.ot.is-m .ot-tpls .ot-ic{display:none}
+.ot.is-m .ot-tpls button{padding:8px 11px;font-size:13px;min-height:44px}
+.ot.is-m .ot-editor{flex:1;padding:12px;gap:10px}
+.ot.is-m .ot-gate{font-size:13px;padding:7px 11px}
+.ot.is-m .ot-editor .in{margin-right:20px}
+.ot.is-m .ot-editor .out{margin-left:20px;font-size:15px}
+.ot.is-m .ot-editor .out .ot-typed{left:12px;right:12px}
+.ot.is-m .ot-actions .ot-btn{flex:1;padding:0 10px}
+.ot.is-m .ot-seal{width:92px;height:92px;right:18px;bottom:70px;font-size:11px;line-height:1.2}
+.ot.is-m .ot-seal b{font-size:13px}.ot.is-m .ot-seal .ot-ic{width:20px;height:20px}
+.ot.is-m .ot-orbitbox{--r:86px;flex:none;height:222px}
+.ot.is-m .ot-hub{width:88px;height:88px;margin:-44px;font-size:11px}
+.ot.is-m .ot-hub b{font-size:12px}.ot.is-m .ot-hub .ot-glyph{width:18px;height:18px}
+.ot.is-m .ot-pulse{display:none}
+.ot.is-m .ot-try{display:grid;grid-template-columns:1fr 1fr}
+.ot.is-m .ot-try button{padding:4px 6px;min-height:44px;text-align:center;border-radius:12px;line-height:1.25}
+.ot.is-m .ot-node{flex:none;min-height:50px;padding:7px 11px;gap:9px}
+.ot.is-m .ot-node.on{transform:none}
+.ot.is-m .ot-node b{font-size:14px}
+.ot.is-m .ot-night{flex:none;min-height:92px;padding:8px 12px 8px 64px;gap:10px}
+.ot.is-m .ot-disc{left:16px;width:32px;height:32px;margin-top:-16px}
+.ot.is-m .ot-nighttx{font-size:13px}
+.ot.is-m .ot-dash{display:flex;flex-direction:column;height:auto;gap:10px}
+.ot.is-m .ot-tiles{grid-template-columns:1fr 1fr;gap:8px}
+.ot.is-m .ot-tile{padding:8px 12px}
+.ot.is-m .ot-tile b{font-size:25px}
+.ot.is-m .ot-bars{gap:5px;height:150px;flex:none}
+.ot.is-m .ot-bars button{font-size:10.5px}
+.ot.is-m .ot-pline svg{height:130px;flex:none}
+.ot.is-m .ot-drillrow .ot-btn{min-height:44px}
+.ot.is-m .ot-keycard{order:1;padding:16px}
+.ot.is-m .ot-keycard .ot-glyph{width:28px;height:28px;margin-bottom:8px}
+.ot.is-m .ot-keycard>b{font-size:21px;margin-bottom:8px}
+.ot.is-m .ot-steps{flex:none}
+.ot.is-m .ot-step{font-size:12.5px}
+.ot.is-m .ot-plans{gap:8px}
+.ot.is-m .ot-plan{padding:10px 11px;grid-template-columns:1fr}
+.ot.is-m .ot-pn{font-size:13px;line-height:1.3}
+.ot.is-m .ot-pp{font-size:23px}
+.ot.is-m .ot-pd{font-size:12.5px}
+.ot.is-m .ot-ctas .ot-btn{padding:0 12px;font-size:14px}
+
+/* short screens: laptops and phones on their side */
+@media (max-height:720px){
+  .ot .ot-top{padding:7px 20px}
+  .ot .ot-round{width:40px;height:40px}
+  .ot:not(.is-m) .ot-dock{padding:6px 24px 10px;gap:4px 16px}
+  .ot:not(.is-m) .ot-guide,.ot:not(.is-m) .ot-human-sm{width:58px;height:58px}
+  .ot:not(.is-m) .ot-title{font-size:17px}
+  .ot:not(.is-m) .ot-cap{font-size:15px;min-height:1.5em}
+  .ot.is-m .ot-cap{min-height:0;max-height:4.26em;overflow:auto}
+}
+@media (max-height:620px){
+  .ot.is-m .ot-plaque{display:none}
+  .ot.is-m .ot-read.on{position:static}
+}
+@media (max-height:520px){
+  .ot:not(.is-m) .ot-cap,.ot:not(.is-m) .ot-rail span{display:none}
+  .ot:not(.is-m) .ot-guide,.ot:not(.is-m) .ot-human-sm{width:40px;height:40px}
+}
+
+/* ---------- motion preferences ---------- */
+.ot.is-paused *,.ot.is-paused *::before,.ot.is-paused *::after{animation-play-state:paused!important}
+.ot[data-motion="calm"] .ot-sway,.ot[data-motion="calm"] .ot-dust i{animation:none}
+.ot[data-motion="calm"] .ot-scene{transform:none;transition:opacity .7s}
+.ot[data-motion="off"] *,.ot[data-motion="off"] *::before,.ot[data-motion="off"] *::after{animation:none!important;transition:none!important}
+.ot[data-motion="off"] .ot-cursor,.ot[data-motion="off"] .ot-fx,.ot[data-motion="off"] .ot-halo i,.ot[data-motion="off"] .ot-pulse,.ot[data-motion="off"] .ot-sheen{display:none}
+.ot[data-motion="off"] .ot-scene{transform:none}
+.ot[data-motion="off"] .gone-fwd,.ot[data-motion="off"] .gone-back{display:none}
+@media (forced-colors:active){.ot .ot-btn,.ot .ot-round,.ot .ot-row,.ot .ot-plan{border:1px solid ButtonText}}

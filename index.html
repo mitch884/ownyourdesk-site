@@ -355,81 +355,156 @@
  ]
 }
   </script>
+<link rel="stylesheet" href="assets/luxe.css">
+<link rel="stylesheet" href="assets/vip-ui.css">
+<link rel="stylesheet" href="assets/walkthrough.css">
+<meta name="theme-color" content="#0A1B33">
 </head>
 <body>
+<canvas id="oyd-ambient" aria-hidden="true"></canvas>
+<div class="vip-noise" aria-hidden="true"></div>
 
-<header>
+<header class="vip-header">
   <div class="wrap nav">
-    <a href="#" aria-label="Own Your Desk home"><img src="/assets/logo-primary.svg" alt="Own Your Desk" width="220" height="47"></a>
+    <a href="#top" aria-label="Own Your Desk home" class="brand-link"><img src="/assets/logo-primary.svg" alt="Own Your Desk" width="220" height="47"></a>
     <nav class="nav-links" aria-label="Main">
+      <a href="#experience">Experience</a>
       <a href="#features">Features</a>
       <a href="#how">How it works</a>
       <a href="#plans">Pricing</a>
       <a href="intake.html">Client intake</a>
       <a href="#faq">FAQ</a>
-      <a class="btn sm" href="#plans">View plans</a>
+      <button class="btn sm vip-nav-tour" type="button" data-oyd-tour><span class="play-dot">▶</span> VIP tour</button>
+      <a class="btn sm nav-plan-btn" href="#plans">View plans</a>
     </nav>
   </div>
 </header>
 
-<!-- Hero -->
-<div class="hero">
-  <div class="wrap hero-grid">
-    <div>
-      <h1>Your customers' messages, answered. <em>Your evenings, back.</em></h1>
-      <p class="lede">We set up and run a support desk that pulls email, Facebook, Instagram, live chat and WhatsApp into one inbox — and answers the routine questions automatically. You get back to running your store.</p>
-      <div class="hero-ctas">
-        <a class="btn lg" href="#plans">Get started — setup from $599</a>
-        <a class="btn lg ghost" href="#how">How it works</a>
+<!-- VIP Hero -->
+<div class="hero vip-hero" id="top">
+  <div class="vip-bg" aria-hidden="true">
+    <span class="orb orb-1"></span><span class="orb orb-2"></span><span class="orb orb-3"></span>
+    <span class="vip-beam beam-1"></span><span class="vip-beam beam-2"></span>
+  </div>
+  <div class="wrap hero-grid vip-hero-grid">
+    <div class="vip-hero-copy">
+      <div class="vip-eyebrow"><span class="live-dot"></span> LIVE AI CONCIERGE · WHITE-GLOVE SUPPORT</div>
+      <h1 class="vip-title">Your customers' messages, answered. <em>Your evenings, back.</em></h1>
+      <p class="lede vip-lede">We set up and run a support desk that pulls email, Facebook, Instagram, live chat and WhatsApp into one inbox — and answers the routine questions automatically. You get back to running your store.</p>
+      <div class="hero-ctas vip-actions">
+        <a class="btn lg btn-luxe" href="#plans">Get started — setup from $599</a>
+        <button class="btn lg ghost btn-tour" type="button" data-oyd-tour><span class="play-orb">▶</span> Take the VIP walkthrough</button>
       </div>
       <p class="hero-note"><strong>Live within 1 business day.</strong> No sales calls. You keep admin access and your data — always.</p>
+      <div class="vip-trust-row" aria-label="Highlights">
+        <span class="vip-badge"><b>01</b> Live in 1 business day</span>
+        <span class="vip-badge"><b>02</b> 8 channels · one inbox</span>
+        <span class="vip-badge"><b>03</b> You own the keys</span>
+      </div>
     </div>
-    <div class="mockup" role="img" aria-label="Preview of the Own Your Desk shared inbox showing answered and pending customer conversations">
-      <div class="mock-chrome"><i></i><i></i><i></i></div>
-      <div class="mock-body">
-        <div class="mock-head"><strong>All channels · Today</strong><span class="mock-pill">14 auto-answered</span></div>
-        <div class="mock-row">
-          <div class="mock-ava" style="background:#3A5BD9;">EM</div>
-          <div style="min-width:0;">
-            <div class="who">Emma R. <span class="meta">· Email · 9:41</span></div>
-            <p>Where is my order #48213?</p>
+    <div class="vip-hero-visual">
+      <div class="vip-human-stage" data-oyd-human="ava" data-size="xl" aria-label="Ava, your always-on AI concierge"></div>
+      <div class="mockup vip-app-window" role="img" aria-label="Preview of the Own Your Desk shared inbox showing answered and pending customer conversations">
+        <div class="mock-chrome"><i></i><i></i><i></i><span class="mock-window-title">Own Your Desk · Live desk</span><span class="mock-live-chip"><span class="live-dot"></span> LIVE</span></div>
+        <div class="mock-body">
+          <div class="mock-head"><strong>All channels · Today</strong><span class="mock-pill" data-live-count>14 auto-answered</span></div>
+          <div class="mock-live-feed" data-live-feed>
+            <div class="mock-row">
+              <div class="mock-ava" style="background:#3A5BD9;">EM</div>
+              <div style="min-width:0;">
+                <div class="who">Email customer <span class="meta">· 9:41</span></div>
+                <p>Where is my order #48213?</p>
+              </div>
+              <span class="mock-tag t-done">Answered</span>
+            </div>
+            <div class="mock-row">
+              <div class="mock-ava" style="background:#1F9D6B;">IG</div>
+              <div style="min-width:0;">
+                <div class="who">Instagram DM <span class="meta">· 9:37</span></div>
+                <p>Do you ship to Canada?</p>
+              </div>
+              <span class="mock-tag t-done">Answered</span>
+            </div>
+            <div class="mock-row">
+              <div class="mock-ava" style="background:#C77E14;">WA</div>
+              <div style="min-width:0;">
+                <div class="who">WhatsApp <span class="meta">· 9:32</span></div>
+                <p>Can I change my delivery address?</p>
+              </div>
+              <span class="mock-tag t-wait">Needs you</span>
+            </div>
+            <div class="mock-row">
+              <div class="mock-ava" style="background:#5B6478;">FB</div>
+              <div style="min-width:0;">
+                <div class="who">Facebook <span class="meta">· 9:28</span></div>
+                <p>What's your return policy?</p>
+              </div>
+              <span class="mock-tag t-auto">Auto-draft</span>
+            </div>
           </div>
-          <span class="mock-tag t-done">Answered</span>
-        </div>
-        <div class="mock-row">
-          <div class="mock-ava" style="background:#1F9D6B;">IG</div>
-          <div style="min-width:0;">
-            <div class="who">Instagram DM <span class="meta">· 9:37</span></div>
-            <p>Do you ship to Canada?</p>
-          </div>
-          <span class="mock-tag t-done">Answered</span>
-        </div>
-        <div class="mock-row">
-          <div class="mock-ava" style="background:#C77E14;">WA</div>
-          <div style="min-width:0;">
-            <div class="who">WhatsApp <span class="meta">· 9:32</span></div>
-            <p>Can I change my delivery address?</p>
-          </div>
-          <span class="mock-tag t-wait">Needs you</span>
-        </div>
-        <div class="mock-row">
-          <div class="mock-ava" style="background:#5B6478;">FB</div>
-          <div style="min-width:0;">
-            <div class="who">Facebook <span class="meta">· 9:28</span></div>
-            <p>What's your return policy?</p>
-          </div>
-          <span class="mock-tag t-auto">Auto-draft</span>
+          <div class="mock-typing"><span></span><span></span><span></span><em>Ava is drafting a reply…</em></div>
         </div>
       </div>
+      <div class="floating-card fc-1"><span class="fc-ico">✦</span><b>AI draft ready</b><small>Approved before it sends</small></div>
+      <div class="floating-card fc-2"><span class="fc-ico">↺</span><b>2.3s restore</b><small>Proven in a live drill</small></div>
+      <div class="vip-orbit" aria-hidden="true"><span></span><span></span><span></span></div>
+    </div>
+  </div>
+  <div class="wrap">
+    <div class="vip-tour-cta reveal">
+      <div>
+        <span class="eyebrow">Step inside</span>
+        <h3>Walk through your new front desk in under two minutes.</h3>
+        <p>Live messages, AI drafts, human approval, owner dashboard — narrated by your concierge.</p>
+      </div>
+      <button class="btn lg btn-luxe" type="button" data-oyd-tour><span class="play-orb">▶</span> Enter the live experience</button>
     </div>
   </div>
 </div>
 
-<!-- Channels -->
-<div class="channels-wrap" id="channels">
+<!-- Experience / AI humans -->
+<section class="experience-section" id="experience">
   <div class="wrap">
-    <h2 style="font-size:1.4rem;text-align:center;">One inbox for every channel</h2>
-    <div class="chips">
+    <div class="vip-section-head center reveal">
+      <span class="eyebrow">Meet your concierge team</span>
+      <h2>Three living guides. One white-glove desk.</h2>
+      <p class="sub">Ava, Marcus and Sofia walk you through the desk, answer questions in their own voice, and make every step feel effortless.</p>
+    </div>
+    <div class="experience-grid">
+      <article class="experience-card luxe-card reveal" data-persona="ava">
+        <div class="experience-human" data-oyd-human="ava" data-size="lg" aria-label="Ava, VIP Concierge"></div>
+        <div class="experience-meta"><span class="exp-live"><span class="live-dot"></span> online</span><span class="exp-voice">voice + chat</span></div>
+        <h3>Ava <small>VIP Concierge</small></h3>
+        <p>Your first hello. Ava gives you the tour, explains the desk in plain English, and points you to the right plan.</p>
+        <button class="btn ghost exp-btn" type="button" data-oyd-concierge="ava">Talk with Ava</button>
+      </article>
+      <article class="experience-card luxe-card reveal" data-persona="marcus">
+        <div class="experience-human" data-oyd-human="marcus" data-size="lg" aria-label="Marcus, Support Director"></div>
+        <div class="experience-meta"><span class="exp-live"><span class="live-dot"></span> online</span><span class="exp-voice">voice + chat</span></div>
+        <h3>Marcus <small>Support Director</small></h3>
+        <p>Routing, escalation and the metrics that matter. Marcus shows how every message gets an owner and a clear next step.</p>
+        <button class="btn ghost exp-btn" type="button" data-oyd-concierge="marcus">Talk with Marcus</button>
+      </article>
+      <article class="experience-card luxe-card reveal" data-persona="sofia">
+        <div class="experience-human" data-oyd-human="sofia" data-size="lg" aria-label="Sofia, Onboarding Specialist"></div>
+        <div class="experience-meta"><span class="exp-live"><span class="live-dot"></span> online</span><span class="exp-voice">voice + chat</span></div>
+        <h3>Sofia <small>Onboarding Specialist</small></h3>
+        <p>From checkout to live desk in one business day. Sofia walks you through intake, templates, approval and handover.</p>
+        <button class="btn ghost exp-btn" type="button" data-oyd-concierge="sofia">Talk with Sofia</button>
+      </article>
+    </div>
+    <div class="center experience-cta reveal">
+      <button class="btn lg btn-luxe" type="button" data-oyd-tour><span class="play-orb">▶</span> Let Ava walk you through the app</button>
+      <p class="hero-note">Sound on for the full experience. Closed captions included.</p>
+    </div>
+  </div>
+</section>
+
+<!-- Channels -->
+<div class="channels-wrap vip-channels" id="channels">
+  <div class="wrap">
+    <h2 style="font-size:1.4rem;text-align:center;" class="reveal">One inbox for every channel</h2>
+    <div class="chips reveal">
       <span class="chip">Email</span>
       <span class="chip">Facebook Messenger</span>
       <span class="chip">Instagram DMs</span>
@@ -440,15 +515,15 @@
       <span class="chip">X / Twitter</span>
       <span class="chip off">TikTok → forwarded to email</span>
     </div>
-    <p class="chips-note">Facebook, Instagram, email and live chat cover about 90% of the messages a small store receives. We tell you upfront exactly what each channel can and can't do — no surprises.</p>
+    <p class="chips-note reveal">Facebook, Instagram, email and live chat cover about 90% of the messages a small store receives. We tell you upfront exactly what each channel can and can't do — no surprises.</p>
   </div>
 </div>
 
 <!-- What it does / who it's for -->
-<section id="features">
+<section id="features" class="vip-features">
   <div class="wrap">
     <div class="split">
-      <div>
+      <div class="reveal">
         <span class="eyebrow">What it does</span>
         <h2>A support desk that runs itself — and a team that runs it with you</h2>
         <ul class="checklist">
@@ -460,17 +535,17 @@
         </ul>
       </div>
       <div class="grid" style="gap:16px;">
-        <div class="card">
+        <div class="card luxe-card reveal">
           <div class="icon-tile"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h10M4 18h7"/></svg></div>
           <h3>Built for small stores</h3>
           <p>Teams of 1–30 selling online who handle support between packing orders. No IT department required.</p>
         </div>
-        <div class="card">
+        <div class="card luxe-card reveal">
           <div class="icon-tile"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c1.5-3.5 4-5 7-5s5.5 1.5 7 5"/></svg></div>
           <h3>Built for growing teams</h3>
           <p>When more people touch the inbox, you need routing, escalation paths and CSAT tracking — set up for you, not by you.</p>
         </div>
-        <div class="card">
+        <div class="card luxe-card reveal">
           <div class="icon-tile"><svg viewBox="0 0 24 24"><path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7l8-4z"/></svg></div>
           <h3>Built for owners who want control</h3>
           <p>You own the admin access and the data from day one. Leave anytime with a complete, free export.</p>
@@ -481,30 +556,30 @@
 </section>
 
 <!-- Benefits -->
-<section style="background:var(--soft);border-block:1px solid var(--line);" id="benefits">
+<section style="background:var(--soft);border-block:1px solid var(--line);" id="benefits" class="vip-benefits">
   <div class="wrap">
-    <div class="center">
+    <div class="center reveal">
       <span class="eyebrow">Why it pays off</span>
       <h2>Spend hours on support, not weeks setting it up</h2>
       <p class="sub">The desk goes live within one business day of checkout, from a proven template — and we stay on while your team adjusts.</p>
     </div>
     <div class="grid" style="margin-top:44px;">
-      <div class="card">
+      <div class="card luxe-card reveal">
         <div class="icon-tile"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg></div>
         <h3>Live in 1 business day</h3>
         <p>Checkout, a 10-minute intake form, and we build the same business day. No projects, no consultants.</p>
       </div>
-      <div class="card">
+      <div class="card luxe-card reveal">
         <div class="icon-tile"><svg viewBox="0 0 24 24"><path d="M4 17l5-5 4 4 7-7"/><path d="M14 9h6v6"/></svg></div>
         <h3>Routine work disappears</h3>
         <p>The AI assistant answers the questions you've already answered a hundred times — and suggests replies for the rest.</p>
       </div>
-      <div class="card">
+      <div class="card luxe-card reveal">
         <div class="icon-tile"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M9 9v11"/></svg></div>
         <h3>Nothing gets lost</h3>
         <p>One inbox, clear assignment, escalation paths. Every message has an owner and a status.</p>
       </div>
-      <div class="card">
+      <div class="card luxe-card reveal">
         <div class="icon-tile"><svg viewBox="0 0 24 24"><path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7l8-4z"/><path d="M9 12l2 2 4-4"/></svg></div>
         <h3>You're never locked in</h3>
         <p>Flat pricing, no per-seat fees. Your admin access and full data export are yours — leaving takes one request.</p>
@@ -514,33 +589,33 @@
 </section>
 
 <!-- How it works -->
-<section id="how">
+<section id="how" class="vip-how">
   <div class="wrap">
-    <div class="center">
+    <div class="center reveal">
       <span class="eyebrow">How it works</span>
       <h2>From checkout to live desk in four steps</h2>
       <p class="sub">No sales calls. No scheduling. Kickoff within 1 business day of checkout.</p>
     </div>
     <div class="steps">
-      <div class="step"><div class="n">1</div><div><h3>Checkout &amp; 10-minute intake</h3><p>A short smart form: your current tool, support email, channels, and a ticket-history export.</p></div></div>
-      <div class="step"><div class="n">2</div><div><h3>We build your desk</h3><p>Same business day, from a proven template. A human reviews the result before handover.</p></div></div>
-      <div class="step"><div class="n">3</div><div><h3>You approve the words</h3><p>AI drafts your reply templates — nothing reaches your customers until you click approve.</p></div></div>
-      <div class="step"><div class="n">4</div><div><h3>Go live</h3><p>Training included, support while your team adjusts — and you own admin access and your data from day one.</p></div></div>
+      <div class="step reveal"><div class="n">1</div><div><h3>Checkout &amp; 10-minute intake</h3><p>A short smart form: your current tool, support email, channels, and a ticket-history export.</p></div></div>
+      <div class="step reveal"><div class="n">2</div><div><h3>We build your desk</h3><p>Same business day, from a proven template. A human reviews the result before handover.</p></div></div>
+      <div class="step reveal"><div class="n">3</div><div><h3>You approve the words</h3><p>AI drafts your reply templates — nothing reaches your customers until you click approve.</p></div></div>
+      <div class="step reveal"><div class="n">4</div><div><h3>Go live</h3><p>Training included, support while your team adjusts — and you own admin access and your data from day one.</p></div></div>
     </div>
   </div>
 </section>
 
 <!-- Pricing -->
-<section class="pricing" id="plans">
+<section class="pricing vip-pricing" id="plans">
   <div class="wrap">
-    <div class="center">
+    <div class="center reveal">
       <span class="eyebrow">Pricing</span>
       <h2>Simple, flat pricing</h2>
       <p class="sub" style="margin-inline:auto;">One flat fee. No per-seat charges, ever. You keep admin access and full data export — leave anytime with everything.</p>
     </div>
     <div class="p-grid">
 
-      <div class="p-card">
+      <div class="p-card luxe-card reveal">
         <h3>Support Desk Setup — Small</h3>
         <div class="price">$599</div>
         <div class="per">one-time · teams up to 5 seats</div>
@@ -555,7 +630,7 @@
         <a class="btn" target="_blank" rel="noopener" href="https://square.link/u/XxJX8d1d">Buy Small — $599</a>
       </div>
 
-      <div class="p-card">
+      <div class="p-card luxe-card reveal">
         <h3>Support Desk Setup — Growth</h3>
         <div class="price">$1,499</div>
         <div class="per">one-time · teams up to 30 seats</div>
@@ -570,7 +645,7 @@
         <a class="btn" target="_blank" rel="noopener" href="https://square.link/u/f0b1irDG">Buy Growth — $1,499</a>
       </div>
 
-      <div class="p-card">
+      <div class="p-card luxe-card reveal">
         <h3>Own Your Desk — Setup</h3>
         <div class="price">$899</div>
         <div class="per">one-time · we host it, you own it</div>
@@ -585,7 +660,7 @@
         <a class="btn" target="_blank" rel="noopener" href="https://square.link/u/2l6GAihi">Buy Setup — $899</a>
       </div>
 
-      <div class="p-card featured">
+      <div class="p-card featured luxe-card reveal">
         <span class="p-badge">MOST FLEXIBLE</span>
         <h3>Own Your Desk — Managed Support</h3>
         <div class="price">$149 <small>/ month</small></div>
@@ -602,44 +677,44 @@
       </div>
 
     </div>
-    <p class="p-foot">Every plan: admin access stays with you · full data export, free · cancel Managed Support anytime.</p>
+    <p class="p-foot reveal">Every plan: admin access stays with you · full data export, free · cancel Managed Support anytime.</p>
   </div>
 </section>
 
 <!-- Stats -->
-<section class="stats">
+<section class="stats vip-stats">
   <div class="wrap">
     <div class="row">
-      <div><div class="big">30,000</div><div class="lbl">conversations migrated in testing, 100% verified</div></div>
-      <div><div class="big">2.3s</div><div class="lbl">full disaster-restore, proven in a live drill</div></div>
-      <div><div class="big">8</div><div class="lbl">channels into one inbox</div></div>
-      <div><div class="big">$0</div><div class="lbl">per-seat fees — ever</div></div>
+      <div class="vip-stat reveal"><div class="big" data-count="30000">30,000</div><div class="lbl">conversations migrated in testing, 100% verified</div></div>
+      <div class="vip-stat reveal"><div class="big" data-count="2.3" data-suffix="s">2.3s</div><div class="lbl">full disaster-restore, proven in a live drill</div></div>
+      <div class="vip-stat reveal"><div class="big" data-count="8">8</div><div class="lbl">channels into one inbox</div></div>
+      <div class="vip-stat reveal"><div class="big" data-count="0" data-prefix="$">$0</div><div class="lbl">per-seat fees — ever</div></div>
     </div>
   </div>
 </section>
 
 <!-- Why choose us / trust -->
-<section id="trust">
+<section id="trust" class="vip-trust">
   <div class="wrap">
-    <div class="center">
+    <div class="center reveal">
       <span class="eyebrow">Why Own Your Desk</span>
       <h2>You own the desk. We just make it run.</h2>
       <p class="sub">Most support setups trade convenience for lock-in. This one is built to be handed back to you — intact, documented, and free to move.</p>
     </div>
     <div class="trust-grid">
-      <div class="t-card">
+      <div class="t-card luxe-card reveal">
         <h3><svg viewBox="0 0 24 24"><path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7l8-4z"/><path d="M9 12l2 2 4-4"/></svg>Ownership by design</h3>
         <p>Admin access and data are yours from day one. Take the desk in-house anytime — we hand over everything, free.</p>
       </div>
-      <div class="t-card">
+      <div class="t-card luxe-card reveal">
         <h3><svg viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>Security &amp; backups</h3>
         <p>Automated backups, security hardening and weekly patches — with a live restore drill demonstrated before go-live.</p>
       </div>
-      <div class="t-card">
+      <div class="t-card luxe-card reveal">
         <h3><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg>Human review, always</h3>
         <p>A human reviews your setup before handover, and no template reaches a customer until you approve it.</p>
       </div>
-      <div class="t-card">
+      <div class="t-card luxe-card reveal">
         <h3><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>Real response times</h3>
         <p>Up to same-business-day responses on Managed Support, and 4 business hours on Growth's 30-day post-launch window.</p>
       </div>
@@ -648,46 +723,46 @@
 </section>
 
 <!-- FAQ -->
-<section style="background:var(--soft);border-block:1px var(--line) solid;" id="faq">
+<section style="background:var(--soft);border-block:1px var(--line) solid;" id="faq" class="vip-faq">
   <div class="wrap">
-    <div class="center">
+    <div class="center reveal">
       <span class="eyebrow">FAQ</span>
       <h2>Questions, answered straight</h2>
     </div>
     <div class="faq">
-      <details>
+      <details class="reveal">
         <summary>How fast can my support desk be live?</summary>
         <div class="a">Within 1 business day of checkout. You fill a 10-minute intake form, we build the same business day, you approve the reply templates, and the desk goes live.</div>
       </details>
-      <details>
+      <details class="reveal">
         <summary>Do I need technical skills to run it?</summary>
         <div class="a">No. Setup includes a video walkthrough and a quick-reference guide for your team. Managed Support customers don't run anything — we do.</div>
       </details>
-      <details>
+      <details class="reveal">
         <summary>What happens to my existing tickets and history?</summary>
         <div class="a">They're imported automatically and verified field-by-field. On the Growth plan you also get a parity verification and a read-back report, plus a go-live rehearsal.</div>
       </details>
-      <details>
+      <details class="reveal">
         <summary>Will AI talk to my customers without my approval?</summary>
         <div class="a">No. Reply templates are drafted for you and activated only after your approval. The AI assistant answers routine FAQs and routes urgent messages — within the rules you set.</div>
       </details>
-      <details>
+      <details class="reveal">
         <summary>Are there per-seat or hidden fees?</summary>
         <div class="a">No. One flat fee per plan, any team size on Managed Support. $0 per-seat fees, ever.</div>
       </details>
-      <details>
+      <details class="reveal">
         <summary>What if I want to leave, or bring support in-house?</summary>
         <div class="a">You keep admin access and full data export the whole time. Leaving — or taking the desk in-house — costs nothing; we hand over everything, free. Managed Support is cancel anytime.</div>
       </details>
-      <details>
+      <details class="reveal">
         <summary>How do you keep my data safe?</summary>
         <div class="a">Automated backups with tested restore procedures (daily on Managed Support), security hardening, and a weekly patch schedule. A live restore drill is demonstrated to you before go-live on the hosted plan.</div>
       </details>
-      <details>
+      <details class="reveal">
         <summary>Which channels are supported?</summary>
         <div class="a">Email, Facebook Messenger, Instagram DMs, live chat, WhatsApp, Telegram, SMS and X/Twitter. TikTok works via forwarding to email. We tell you upfront exactly what each channel can and can't do.</div>
       </details>
-      <details>
+      <details class="reveal">
         <summary>How do I pay?</summary>
         <div class="a">Secure checkout links on this page. You get a receipt immediately, and kickoff starts within 1 business day. Questions first? Email desk@ownyourdesk.online.</div>
       </details>
@@ -696,15 +771,20 @@
 </section>
 
 <!-- Final CTA -->
-<section class="final">
+<section class="final vip-final">
+  <div class="vip-bg" aria-hidden="true"><span class="orb orb-1"></span><span class="orb orb-2"></span></div>
   <div class="wrap">
+    <div class="vip-final-human" data-oyd-human="ava" data-size="md" aria-label="Ava, your AI concierge"></div>
     <h2>Still drowning in the inbox?</h2>
     <p>Start with a setup package, add Managed Support when you want us to run it for you. Cancel anytime — your data exports complete and free.</p>
-    <a class="btn lg on-dark" href="#plans">Choose your plan</a>
+    <div class="hero-ctas vip-actions" style="justify-content:center;">
+      <a class="btn lg on-dark btn-luxe" href="#plans">Choose your plan</a>
+      <button class="btn lg ghost on-dark-ghost" type="button" data-oyd-concierge="ava">Ask Ava a question</button>
+    </div>
   </div>
 </section>
 
-<footer>
+<footer class="vip-footer">
   <div class="wrap">
     <img src="/assets/logo-primary.svg" alt="Own Your Desk" loading="lazy">
     <strong>Own Your Desk</strong> · Questions? Email <a href="mailto:desk@ownyourdesk.online">desk@ownyourdesk.online</a><br>
@@ -713,5 +793,9 @@
   </div>
 </footer>
 
+<script src="assets/ai-humans.js"></script>
+<script src="assets/vip-engine.js"></script>
+<script src="assets/walkthrough.js"></script>
+<script src="assets/vip-integration.js"></script>
 </body>
 </html>
